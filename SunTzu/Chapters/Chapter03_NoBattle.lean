@@ -1,21 +1,43 @@
-namespace SunTzu.Chapter03
+import SunTzu.GameTheory.Basic
+import SunTzu.GameTheory.Chapter03Games
 
-/-- A minimal payoff model: larger natural-number payoff is preferred. -/
-def PeacePreferred (peacePayoff conflictPayoff : Nat) : Prop :=
-  conflictPayoff < peacePayoff
+namespace SunTzu.Chapters.Chapter03
 
-/-- Under this payoff model, peace is preferred exactly when its payoff
-    is strictly greater than the payoff of conflict. -/
-theorem peace_is_preferred_when_its_payoff_is_higher
-    (peacePayoff conflictPayoff : Nat)
-    (h : conflictPayoff < peacePayoff) :
-    PeacePreferred peacePayoff conflictPayoff := by
-  exact h
+open SunTzu.GameTheory
 
-/-- Counterexample to an unconditional reading of "winning without fighting":
-    if the modeled peaceful outcome has lower payoff, it is not preferred. -/
-theorem peace_is_not_always_the_best_option :
-    ¬ PeacePreferred 2 5 := by
-  decide
+/--
+Universal claim:
+Mutual peace is a Nash equilibrium in every two-player
+game with Boolean actions.
+-/
+def UniversalPeaceStability : Prop :=
+  ∀ G : NormalFormGame Bool Bool,
+    Nash G false false
 
-end SunTzu.Chapter03
+/-- Game A is a counterexample to universal peace stability. -/
+theorem peace_is_not_universally_nash :
+    ¬ UniversalPeaceStability := by
+  intro hUniversal
+  exact mutual_peace_not_nash_in_A (hUniversal GameA)
+
+/-- There exists a game in which mutual peace is Nash. -/
+theorem peace_can_be_nash :
+    ∃ G : NormalFormGame Bool Bool,
+      Nash G false false := by
+  exact ⟨GameB, mutual_peace_is_nash_in_B⟩
+
+/--
+Main Chapter 3 result:
+
+Peace is unstable under Game A's incentives,
+but stable under Game B's incentives.
+-/
+theorem payoff_structure_decides_peace_stability :
+    (¬ Nash GameA false false) ∧
+    Nash GameB false false := by
+  exact ⟨
+    mutual_peace_not_nash_in_A,
+    mutual_peace_is_nash_in_B
+  ⟩
+
+end SunTzu.Chapters.Chapter03
