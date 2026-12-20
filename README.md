@@ -17,10 +17,15 @@ over-generalized readings.
 | Module | Idea | What is formalized |
 |---|---|---|
 | `Chapter01_Planning` | 始計 — Planning | Resource feasibility and an over-budget counterexample |
-| `Chapter03_NoBattle` | 謀攻 — Attack by stratagem | Peace is preferred only under an explicit payoff condition |
+| `Chapter03_NoBattle` | 謀攻 — Attack by stratagem | Mutual peace is stable only under an explicit payoff condition (simultaneous games); deterrence works only if the threat is credible (sequential games) |
 | `Chapter06_Knowledge` | 虛實 / 知彼知己 | Full knowledge does not logically guarantee victory in an unconstrained model |
 | `Chapter08_Adaptation` | 九變 — Adaptation | A context-aware policy can outperform any single fixed action in a two-state toy model |
 | `Chapter13_Intelligence` | 用間 — Intelligence | A reliable signal supports a correct decision; an unreliable signal can mislead |
+
+The game-theory library (`SunTzu/GameTheory`) is two-player with pure
+strategies and integer payoffs. Simultaneous games are `NormalFormGame`s;
+sequential games (Player 1 moves, Player 2 observes) reuse the same type via
+`toNormalForm`, with `SubgamePerfect` ruling out non-credible threats.
 
 The remaining chapters are intentionally left as research targets rather than
 filled with superficial or tautological proofs.
@@ -121,9 +126,8 @@ claim needs better definitions.
 2. Build a shared finite strategic-game model (players, actions, states,
 
    payoffs, information).
-3. Formalize Chapter 3 using normal-form games and compare direct conflict
-
-   with negotiated outcomes.
+3. Extend Chapter 3 (normal-form and sequential games are done) with repeated
+   games and reputation.
 4. Formalize Chapter 13 using information partitions and value of information.
 5. Add probability and expected utility, then investigate uncertainty and
 

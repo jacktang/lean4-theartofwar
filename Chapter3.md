@@ -196,6 +196,46 @@ Once the two-player, two-action model is verified, extend it gradually:
 
 Keep each extension separate so that we can identify which new assumption changes the result.
 
+### 6.9 Conclusion for Chapter 3
+
+**Status:** Conditionally proven. The universal reading is refuted. All results below are machine-checked by `lake build` (no `sorry`) in `SunTzu/GameTheory/` and `SunTzu/Chapters/Chapter03_NoBattle.lean`.
+
+**Original principle:** 不戰而屈人之兵，善之善者也。
+
+**Formal interpretation:** Two readings were modelled: (1) mutual peace as a stable outcome of a simultaneous two-player game, and (2) deterrence in a sequential game in which an aggressor moves first and the defender replies.
+
+**Assumptions:** Two players, pure strategies, integer payoffs, one move per player, weak-improvement Nash equilibrium. Sequential games reuse `NormalFormGame` through an induced normal form, and subgame perfection rules out non-credible threats.
+
+**Results:**
+
+| Reading of the claim | Outcome | Lean result |
+|---|---|---|
+| "Mutual peace is always a Nash equilibrium" | Refuted | `peace_is_not_universally_nash` (Game A) |
+| "Peace can be stable" | Proven | `peace_can_be_nash` (Game B) |
+| "When is peace stable?" | Refined into an exact condition | `mutual_peace_nash_iff`: peace is Nash if and only if neither side gains by escalating alone |
+| "Peace is best, so it will happen" | Refuted | `stable_is_not_best_in_A`: the unique equilibrium (mutual fighting) is Pareto-dominated by mutual peace |
+| "Stable peace is determined by incentives alone" | Undetermined | Game C (stag hunt): peace and fighting are both Nash, so equilibrium selection matters |
+| "A credible threat wins without fighting" | Conditionally proven | `threat_credibility_decides_deterrence`: if resisting beats yielding (`r > 0`), every subgame-perfect outcome has no attack |
+| "An empty threat also deters" | Refuted | If resisting is worse than yielding (`r < 0`), the aggressor attacks and the defender yields. `nash_not_subgame_perfect`: the empty-threat profile is Nash but not subgame perfect |
+
+**Refined conclusion:**
+
+> Winning without fighting is rational only when the incentives support it. Mutual peace is stable when neither side profits from unilateral escalation. In a sequential setting, deterrence works only when the threat is credible, meaning resisting is genuinely better for the defender than yielding.
+
+**What this does not establish:**
+
+- The models capture mutual peace and deterrence. They do not capture 屈人之兵 as forced submission, or the ladder 上兵伐謀 → 伐交 → 伐兵 → 攻城.
+- 善之善 ("the best of the best") is represented only by Pareto dominance.
+- The games are toy models with hand-chosen payoffs. Thresholds such as `r > 0` are not empirical claims.
+- Repeated play, reputation, incomplete information, mixed strategies and alliances are not modelled.
+
+**Open questions:**
+
+1. Does reputation in a repeated game sustain peace in Game A? A grim-trigger strategy should do so when the discount factor is at least 1/3.
+2. How does incomplete information about whether a threat is credible change deterrence (link to Chapter 6, 虛實)?
+3. Can the force-ratio rules (十則圍之、五則攻之、倍則分之…) be formalized as a cost-benefit model?
+4. Does deception (伐謀) help or hurt deterrence when credibility is uncertain?
+
 ---
 
 ## 7. Next milestone: reusable game-theory library
@@ -397,7 +437,7 @@ A possible results table:
 | Principle | Formal claim | Possible result | Important condition |
 |---|---|---|---|
 | 知彼知己 | Knowledge guarantees victory | Refuted in a general model | Knowledge does not eliminate all external constraints |
-| 不戰而屈人之兵 | Peace is always a Nash equilibrium | Refuted as a universal claim | Depends on payoffs and incentives |
+| 不戰而屈人之兵 | Mutual peace is stable | Conditionally proven; "always a Nash equilibrium" is refuted | Depends on payoffs, and on threat credibility in sequential play (see §6.9) |
 | 兵無常勢 | Adaptive strategies are always superior | Requires conditions | Depends on environment and adaptation costs |
 | 用間 | More intelligence improves decisions | Requires conditions | Depends on signal reliability and information costs |
 

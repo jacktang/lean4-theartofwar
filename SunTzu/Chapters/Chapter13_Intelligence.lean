@@ -18,6 +18,7 @@ theorem perfect_signal_yields_correct_decision
 /-- A false signal can lead to a wrong decision. -/
 theorem unreliable_signal_can_mislead :
     ¬ Correct true (SignalBasedDecision false) := by
+  unfold Correct SignalBasedDecision
   decide
 
 end SunTzu.Chapter13

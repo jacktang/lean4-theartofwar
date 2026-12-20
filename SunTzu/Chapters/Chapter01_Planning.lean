@@ -18,6 +18,7 @@ theorem feasible_plan_respects_budget
     is feasible: a plan costing 8 exceeds a budget of 5. -/
 theorem an_over_budget_plan_is_not_feasible :
     ¬ Feasible 5 8 := by
+  unfold Feasible
   decide
 
 end SunTzu.Chapter01
