@@ -1,4 +1,142 @@
-# lean4-theartofwar
-# lean4-theartofwar
-# lean4-theartofwar
-# lean4-theartofwar
+# Sun Tzu × Lean 4 — Formalize, Prove, Challenge
+
+A small, dependency-free Lean 4 starter project exploring selected ideas from
+**The Art of War (孫子兵法)** through formal models.
+
+The guiding principle is:
+
+> Don't just prove the book; challenge it.
+
+This project does **not** claim to prove that Sun Tzu's strategic advice is
+universally true. Instead, it makes interpretations explicit, proves
+consequences of stated assumptions, and constructs countermodels to
+over-generalized readings.
+
+## What's included
+
+| Module | Idea | What is formalized |
+|---|---|---|
+| `Chapter01_Planning` | 始計 — Planning | Resource feasibility and an over-budget counterexample |
+| `Chapter03_NoBattle` | 謀攻 — Attack by stratagem | Peace is preferred only under an explicit payoff condition |
+| `Chapter06_Knowledge` | 虛實 / 知彼知己 | Full knowledge does not logically guarantee victory in an unconstrained model |
+| `Chapter08_Adaptation` | 九變 — Adaptation | A context-aware policy can outperform any single fixed action in a two-state toy model |
+| `Chapter13_Intelligence` | 用間 — Intelligence | A reliable signal supports a correct decision; an unreliable signal can mislead |
+
+The remaining chapters are intentionally left as research targets rather than
+filled with superficial or tautological proofs.
+
+## Requirements
+
+- Lean 4, pinned by `lean-toolchain` to `leanprover/lean4:v4.19.0`
+- Lake (installed with Lean)
+
+No Mathlib dependency is required.
+
+## Run it
+
+### 1. Install Lean 4 (macOS / Linux)
+
+If `elan` is not installed:
+
+```bash
+curl https://elan.lean-lang.org/elan-init.sh -sSf | sh
+```
+
+Restart your terminal or load the environment:
+
+```bash
+source "$HOME/.elan/env"
+```
+
+On Windows, install elan using the official instructions:
+https://lean-lang.org/install/
+
+### 2. Enter the project
+
+```bash
+cd sun-tzu-lean
+```
+
+Lake will download the pinned Lean toolchain if needed:
+
+```bash
+lake --version
+```
+
+### 3. Build all modules
+
+```bash
+lake build
+```
+
+A successful build means Lean has checked the proofs in the imported modules.
+
+### 4. Explore individual files
+
+Open a module in VS Code with the Lean 4 extension, for example:
+
+```bash
+code SunTzu/Chapters/Chapter06_Knowledge.lean
+```
+
+You can also run the Lean language server through your editor and inspect each
+theorem interactively.
+
+## How to read the proofs
+
+Each file should be read in this order:
+
+1. **Model** — What has been simplified into types, functions, or predicates?
+2. **Assumptions** — What has been assumed about the world?
+3. **Theorem** — What follows logically from those assumptions?
+4. **Counterexample** — What plausible stronger claim fails?
+
+For example, `knowledge_alone_does_not_logically_guarantee_victory` does not
+show that knowledge is useless. It shows that the implication
+"knowledge ⇒ victory" is not a theorem unless additional assumptions connect
+knowledge to outcomes (for example, execution quality, resources, chance, and
+the opponent's actions).
+
+Similarly, the adaptation example is a two-state toy model, not a proof that
+adaptive strategies always win in real conflicts.
+
+## Research protocol for each chapter
+
+For every passage, record:
+
+- Original Chinese text
+- Translation and interpretive notes
+- Formalized claim (avoid silently strengthening the original)
+- Model and assumptions
+- Lean theorem(s)
+- Countermodel or boundary condition
+- What the formal result does **not** establish
+
+A good result may be a proof, a counterexample, or a demonstration that the
+claim needs better definitions.
+
+## Suggested next steps
+
+1. Add a `Passages/` directory with source text and translation variants.
+2. Build a shared finite strategic-game model (players, actions, states,
+   payoffs, information).
+3. Formalize Chapter 3 using normal-form games and compare direct conflict
+   with negotiated outcomes.
+4. Formalize Chapter 13 using information partitions and value of information.
+5. Add probability and expected utility, then investigate uncertainty and
+   robust decision-making.
+6. Expand chapter by chapter only when a passage has a defensible formal
+   interpretation.
+
+## Important caveat
+
+Lean verifies the mathematics encoded in the model. It does not verify that
+the model faithfully captures the full meaning of a classical Chinese text,
+nor does it establish empirical truth about strategy. Interpretation and
+model validation remain human research tasks.
+
+## License
+
+The Lean code and project documentation are provided as an educational
+starter. The underlying classical text is public domain; translations may
+have separate copyright.

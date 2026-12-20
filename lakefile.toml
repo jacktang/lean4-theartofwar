@@ -1,0 +1,6 @@
+name = "sun-tzu-lean"
+version = "0.1.0"
+defaultTargets = ["SunTzu"]
+
+[[lean_lib]]
+name = "SunTzu"
