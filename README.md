@@ -54,7 +54,7 @@ https://lean-lang.org/install/
 ### 2. Enter the project
 
 ```bash
-cd sun-tzu-lean
+cd lean4-theartofwar
 ```
 
 Lake will download the pinned Lean toolchain if needed:
@@ -119,13 +119,17 @@ claim needs better definitions.
 
 1. Add a `Passages/` directory with source text and translation variants.
 2. Build a shared finite strategic-game model (players, actions, states,
+
    payoffs, information).
 3. Formalize Chapter 3 using normal-form games and compare direct conflict
+
    with negotiated outcomes.
 4. Formalize Chapter 13 using information partitions and value of information.
 5. Add probability and expected utility, then investigate uncertainty and
+
    robust decision-making.
 6. Expand chapter by chapter only when a passage has a defensible formal
+
    interpretation.
 
 ## Important caveat
