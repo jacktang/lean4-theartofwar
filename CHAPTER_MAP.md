@@ -4,10 +4,10 @@
 |---:|---|---|---|---|
 | 1 | 始計 | Laying Plans | When is a plan feasible under resource constraints? | Starter module |
 | 2 | 作戰 | Waging War | How do duration and logistics affect total cost? | Research target |
-| 3 | 謀攻 | Attack by Stratagem | Under what payoffs is non-conflict preferable? | Starter module |
+| 3 | 謀攻 | Attack by Stratagem | Under what payoffs is non-conflict preferable? | Formalized (normal-form and sequential games) |
 | 4 | 軍形 | Tactical Dispositions | What does a defensible state mean in a game model? | Research target |
 | 5 | 兵勢 | Energy | How can accumulated advantage be modeled? | Research target |
-| 6 | 虛實 | Weak Points and Strong | Does information alone imply success? | Starter countermodel |
+| 6 | 虛實 | Weak Points and Strong | When does concentration win, and when is a weakness bait? (知彼知己 ladder in `Foundations/Knowledge`) | Formalized (pure strategies) |
 | 7 | 軍爭 | Maneuvering | What trade-offs arise from speed, distance, and position? | Research target |
 | 8 | 九變 | Variation in Tactics | When does adaptation dominate a fixed policy? | Starter module |
 | 9 | 行軍 | The Army on the March | How do observations update beliefs about a route or state? | Research target |

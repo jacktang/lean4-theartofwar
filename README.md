@@ -18,7 +18,8 @@ over-generalized readings.
 |---|---|---|
 | `Chapter01_Planning` | 始計 — Planning | Resource feasibility and an over-budget counterexample |
 | `Chapter03_NoBattle` | 謀攻 — Attack by stratagem | Mutual peace is stable only under an explicit payoff condition (simultaneous games); deterrence works only if the threat is credible (sequential games) |
-| `Chapter06_Knowledge` | 虛實 / 知彼知己 | Full knowledge does not logically guarantee victory in an unconstrained model |
+| `Foundations/Decision`, `Foundations/Knowledge` | 知彼知己，百戰不殆 | Information never hurts a single decision-maker; a graded knowledge ladder (both > one > neither); 不殆 means never below the status quo, not victory; peril arises exactly when winnable and unwinnable worlds look alike |
+| `Chapter06_Knowledge` | 虛實 — Weak points and strong | Concentration beats dispersion even when outnumbered; the front game has no pure equilibrium and visible commitment loses; an apparent weakness can be bait |
 | `Chapter08_Adaptation` | 九變 — Adaptation | A context-aware policy can outperform any single fixed action in a two-state toy model |
 | `Chapter13_Intelligence` | 用間 — Intelligence | A reliable signal supports a correct decision; an unreliable signal can mislead |
 
@@ -96,11 +97,11 @@ Each file should be read in this order:
 3. **Theorem** — What follows logically from those assumptions?
 4. **Counterexample** — What plausible stronger claim fails?
 
-For example, `knowledge_alone_does_not_logically_guarantee_victory` does not
-show that knowledge is useless. It shows that the implication
-"knowledge ⇒ victory" is not a theorem unless additional assumptions connect
-knowledge to outcomes (for example, execution quality, resources, chance, and
-the opponent's actions).
+For example, `informed_does_not_always_win` does not show that knowledge is
+useless. In a model where knowledge matters (`knowledge_ladder`), it shows that
+the fully informed agent is never in peril (`informed_never_in_peril`) but
+still does not always win, because 百戰不殆 means "never in peril", not
+"always victorious".
 
 Similarly, the adaptation example is a two-state toy model, not a proof that
 adaptive strategies always win in real conflicts.
@@ -128,7 +129,7 @@ claim needs better definitions.
    payoffs, information).
 3. Extend Chapter 3 (normal-form and sequential games are done) with repeated
    games and reputation.
-4. Formalize Chapter 13 using information partitions and value of information.
+4. Formalize Chapter 13 on top of `Foundations/Decision` (value of information, signal reliability).
 5. Add probability and expected utility, then investigate uncertainty and
 
    robust decision-making.
