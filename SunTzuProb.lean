@@ -1,2 +1,2 @@
 import SunTzuProb.Basic
-import SunTzuProb.Chapter08_NoisySignals
+import SunTzuProb.Chapters.Chapter08_Adaptation

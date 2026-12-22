@@ -1,13 +1,13 @@
 # Chapter 8 — 九變 (Variation in Tactics): When Does Adaptation Pay?
 
 **Status:** Conditionally proven; "adaptation always beats a fixed strategy" is refuted, with exact thresholds. Checked by `lake build` (Lean v4.19.0 and Mathlib v4.19.0), no `sorry`, standard axioms only.
-Code: `SunTzu/Chapters/Chapter08_Adaptation.lean` (core Lean, no Mathlib) and `SunTzuProb/Chapter08_NoisySignals.lean` (Mathlib, rational probabilities).
+Code: `SunTzuProb/Chapters/Chapter08_Adaptation.lean`, one file in two namespaces: `Known` (integer arithmetic, the environment sequence is known) and `Noisy` (rational probabilities, only a noisy signal is seen). Theorem names below are in those namespaces under `SunTzuProb.Chapter08`.
 
 **Source:** 將通於九變之利者，知用兵矣 … 智者之慮，必雜於利害。
 
 **Model.** Two environments, two actions; matching the environment pays 10 (core file) or 1 (probability file). Part A knows the environment sequence and charges a cost per change of action. Part B sees only a noisy signal of the environment, so the environment is independent each period and the signal is correct with probability `ρ`.
 
-## Part A: switching costs and dynamic programming (core)
+## Part A: switching costs and dynamic programming (`Known`)
 
 | Claim | Outcome | Lean |
 |---|---|---|
@@ -22,7 +22,7 @@ Code: `SunTzu/Chapters/Chapter08_Adaptation.lean` (core Lean, no Mathlib) and `S
 
 The middle regime matters: "always adapt" and "never change" are both wrong there, and the best plan switches some of the time.
 
-## Part B: noisy signals (Mathlib)
+## Part B: noisy signals (`Noisy`)
 
 | Claim | Outcome | Lean |
 |---|---|---|
