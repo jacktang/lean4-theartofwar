@@ -1,1 +1,2 @@
 import SunTzuProb.Basic
+import SunTzuProb.Chapter08_NoisySignals
