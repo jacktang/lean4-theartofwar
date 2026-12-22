@@ -1,5 +1,6 @@
 import SunTzu.Foundations.Decision
 import SunTzu.Foundations.Knowledge
+import SunTzu.GameTheory.Mixed
 import SunTzu.Optimization.Robust
 import SunTzu.Chapters.Chapter01_Planning
 import SunTzu.Chapters.Chapter02_WagingWar

@@ -216,6 +216,8 @@ Keep each extension separate so that we can identify which new assumption change
 | "Peace is best, so it will happen" | Refuted | `stable_is_not_best_in_A`: the unique equilibrium (mutual fighting) is Pareto-dominated by mutual peace |
 | "Stable peace is determined by incentives alone" | Undetermined | Game C (stag hunt): peace and fighting are both Nash, so equilibrium selection matters |
 | "A credible threat wins without fighting" | Conditionally proven | `threat_credibility_decides_deterrence`: if resisting beats yielding (`r > 0`), every subgame-perfect outcome has no attack |
+| "The deterrence results are not vacuous" | Proven | `credible_threat_equilibrium_exists` (`r > 0`: peace and resist is subgame perfect) and `empty_threat_equilibrium_exists` (`r ≤ 0`: attack and yield is subgame perfect) |
+| "Exactly when does peace hold in every equilibrium?" | Exact threshold | `deterrence_iff`: every subgame-perfect equilibrium has no attack if and only if `r > 0`. At `r = 0` (the defender is indifferent) both outcomes are subgame perfect: `knife_edge_both_outcomes` |
 | "An empty threat also deters" | Refuted | If resisting is worse than yielding (`r < 0`), the aggressor attacks and the defender yields. `nash_not_subgame_perfect`: the empty-threat profile is Nash but not subgame perfect |
 
 **Refined conclusion:**
@@ -227,7 +229,7 @@ Keep each extension separate so that we can identify which new assumption change
 - The models capture mutual peace and deterrence. They do not capture 屈人之兵 as forced submission, or the ladder 上兵伐謀 → 伐交 → 伐兵 → 攻城.
 - 善之善 ("the best of the best") is represented only by Pareto dominance.
 - The games are toy models with hand-chosen payoffs. Thresholds such as `r > 0` are not empirical claims.
-- Repeated play, reputation, incomplete information, mixed strategies and alliances are not modelled.
+- Repeated play, reputation, incomplete information and alliances are not modelled. Mixed strategies now exist (`GameTheory/Mixed`) but are applied only to Chapter 6's front game.
 
 **Open questions:**
 
