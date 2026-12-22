@@ -16,7 +16,9 @@ over-generalized readings.
 
 | Module | Idea | What is formalized |
 |---|---|---|
-| `Chapter01_Planning` | 始計 — Planning | Resource feasibility and an over-budget counterexample |
+| `Chapter01_Planning` | 始計 — Planning | Weighted five-factor evaluation: monotone, but the ranking depends on weights, feasibility, factor interaction and time |
+| `Chapter02_WagingWar` | 作戰 — Waging war | Budget limits duration; shorter is better only when the benefit is fixed; exact condition for extending a campaign |
+| `Chapter04_TacticalDispositions` | 軍形 — Dispositions | Defence bounds loss but never wins; maximin, expected value and regret disagree (`Optimization/Robust`) |
 | `Chapter03_NoBattle` | 謀攻 — Attack by stratagem | Mutual peace is stable only under an explicit payoff condition (simultaneous games); deterrence works only if the threat is credible (sequential games) |
 | `Foundations/Decision`, `Foundations/Knowledge` | 知彼知己，百戰不殆 | Information never hurts a single decision-maker; a graded knowledge ladder (both > one > neither); 不殆 means never below the status quo, not victory; peril arises exactly when winnable and unwinnable worlds look alike |
 | `Chapter06_Knowledge` | 虛實 — Weak points and strong | Concentration beats dispersion even when outnumbered; the front game has no pure equilibrium and visible commitment loses; an apparent weakness can be bait |
