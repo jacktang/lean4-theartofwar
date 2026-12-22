@@ -1,0 +1,22 @@
+name: Lean
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: No unfinished proofs
+        run: |
+          if grep -rn --include=*.lean -E "\bsorry\b|\badmit\b" SunTzu SunTzuProb; then
+            echo "Found sorry/admit"; exit 1
+          fi
+
+      # Installs the toolchain from lean-toolchain, fetches the prebuilt
+      # Mathlib cache (lake exe cache get) and runs `lake build`.
+      - uses: leanprover/lean-action@v1
