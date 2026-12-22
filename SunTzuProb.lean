@@ -1,2 +1,0 @@
-import SunTzuProb.Basic
-import SunTzuProb.Chapters.Chapter08_Adaptation

@@ -4,7 +4,7 @@ import Mathlib.Data.Rat.Defs
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Data.Fintype.BigOperators
 
-namespace SunTzuProb.Chapter08
+namespace SunTzu.Chapter08
 
 /-!
 # Chapter 8 — 九變 (Variation in Tactics)
@@ -448,4 +448,4 @@ theorem informative_signal_not_always_worth_following :
 
 end Noisy
 
-end SunTzuProb.Chapter08
+end SunTzu.Chapter08

@@ -1,7 +1,7 @@
 # Chapter 8 — 九變 (Variation in Tactics): When Does Adaptation Pay?
 
 **Status:** Conditionally proven; "adaptation always beats a fixed strategy" is refuted, with exact thresholds. Checked by `lake build` (Lean v4.19.0 and Mathlib v4.19.0), no `sorry`, standard axioms only.
-Code: `SunTzuProb/Chapters/Chapter08_Adaptation.lean`, one file in two namespaces: `Known` (integer arithmetic, the environment sequence is known) and `Noisy` (rational probabilities, only a noisy signal is seen). Theorem names below are in those namespaces under `SunTzuProb.Chapter08`.
+Code: `SunTzu/Chapters/Chapter08_Adaptation.lean`, one file in two namespaces: `Known` (integer arithmetic, the environment sequence is known) and `Noisy` (rational probabilities, only a noisy signal is seen). Theorem names below are in those namespaces under `SunTzu.Chapter08`.
 
 **Source:** 將通於九變之利者，知用兵矣 … 智者之慮，必雜於利害。
 

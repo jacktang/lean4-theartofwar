@@ -3,7 +3,7 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Data.Rat.Defs
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 
-namespace SunTzuProb
+namespace SunTzu.MathlibTools
 
 /-!
 Smoke test for the Mathlib-based library. The core library `SunTzu` does not
@@ -32,4 +32,4 @@ theorem sum_range_three : (∑ i ∈ Finset.range 3, (i : ℚ)) = 3 := by
   simp [Finset.sum_range_succ]
   norm_num
 
-end SunTzuProb
+end SunTzu.MathlibTools

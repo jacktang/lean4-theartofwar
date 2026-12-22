@@ -22,7 +22,7 @@ over-generalized readings.
 | `Chapter03_NoBattle` | 謀攻 — Attack by stratagem | Mutual peace is stable only under an explicit payoff condition (simultaneous games); deterrence works only if the threat is credible (sequential games) |
 | `Foundations/Decision`, `Foundations/Knowledge` | 知彼知己，百戰不殆 | Information never hurts a single decision-maker; a graded knowledge ladder (both > one > neither); 不殆 means never below the status quo, not victory; peril arises exactly when winnable and unwinnable worlds look alike |
 | `Chapter06_Knowledge` | 虛實 — Weak points and strong | Concentration beats dispersion even when outnumbered; the front game has no pure equilibrium and visible commitment loses; an apparent weakness can be bait |
-| `SunTzuProb/Chapters/Chapter08_Adaptation` | 九變 — Adaptation | No action is best everywhere, but adaptation pays only below exact thresholds on switching cost and signal reliability; dynamic-programming plan proved optimal; partial adaptation is optimal at intermediate cost |
+| `Chapter08_Adaptation` | 九變 — Adaptation | No action is best everywhere, but adaptation pays only below exact thresholds on switching cost and signal reliability; dynamic-programming plan proved optimal; partial adaptation is optimal at intermediate cost |
 | `Chapter13_Intelligence` | 用間 — Intelligence | A reliable signal supports a correct decision; an unreliable signal can mislead |
 
 The game-theory library (`SunTzu/GameTheory`) is two-player with pure
@@ -80,11 +80,7 @@ lake build
 
 A successful build means Lean has checked the proofs in the imported modules.
 
-The project has two libraries:
-
-- `SunTzu` is dependency-free (core Lean only). `lake build SunTzu` does not need Mathlib.
-- **Rule:** a chapter lives wholly in one library, whichever it needs. Chapters needing only integer arithmetic stay in `SunTzu`; a chapter that needs rational probabilities or Mathlib tactics goes entirely into `SunTzuProb` (currently Chapter 8).
-- `SunTzuProb` imports Mathlib (v4.19.0, matching the pinned toolchain) for probability, beliefs and dynamic programming. Run `lake exe cache get` first, otherwise Lake builds Mathlib from source.
+The project is a single library, `SunTzu`, with Mathlib v4.19.0 (matching the pinned toolchain) as a dependency for rational probabilities, finite sums and the `ring`/`linarith` tactics. Chapters that need only core Lean do not import it; Chapter 8 does. Run `lake exe cache get` first, otherwise Lake builds Mathlib from source (about 40 minutes on a small machine).
 
 ### 4. Explore individual files
 
