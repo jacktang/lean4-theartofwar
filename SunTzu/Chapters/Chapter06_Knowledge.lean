@@ -1,5 +1,6 @@
 import SunTzu.GameTheory.Basic
 import SunTzu.GameTheory.Sequential
+import SunTzu.GameTheory.Mixed
 
 namespace SunTzu.Chapter06
 
@@ -187,5 +188,103 @@ theorem hold_bait_is_nash : Nash BaitGame .hold .bait := by
     cases alt <;> decide
   · intro alt
     cases alt <;> decide
+
+/-- Helper: a non-negative factor times a positive factor is non-positive only if it is 0. -/
+theorem nz (x y : Int) (hx : 0 ≤ x) (hy : 0 < y) (h : x * y ≤ 0) : x = 0 := by
+  by_cases h0 : x = 0
+  · exact h0
+  · have hpos : 0 < x := by omega
+    have := Int.mul_pos hpos hy
+    omega
+
+/-- Algebra behind `mixed_equilibrium_unique`: the four equilibrium inequalities force equal weights. -/
+theorem front_key (a b c d : Int) (ha : 0 ≤ a) (hb : 0 ≤ b) (hc : 0 ≤ c) (hd : 0 ≤ d)
+    (hm1 : 0 < a + b) (hm2 : 0 < c + d)
+    (h1l : (a + b) * (-c + d) ≤ a * (-c + d) + b * (c + -d))
+    (h1r : (a + b) * (c + -d) ≤ a * (-c + d) + b * (c + -d))
+    (h2l : (c + d) * (a + -b) ≤ c * (a + -b) + d * (-a + b))
+    (h2r : (c + d) * (-a + b) ≤ c * (a + -b) + d * (-a + b)) :
+    a = b ∧ c = d := by
+  simp only [Int.add_mul, Int.mul_add, Int.neg_mul, Int.mul_neg, Int.mul_comm] at h1l h1r h2l h2r
+  have k1 : 0 ≤ b * c - b * d := by omega
+  have k2 : a * c - a * d ≤ 0 := by omega
+  have k3 : a * d - b * d ≤ 0 := by omega
+  have k4 : 0 ≤ a * c - b * c := by omega
+  have ms : ∀ x y z : Int, x * (y - z) = x * y - x * z := fun x y z => Int.mul_sub x y z
+  have hcd : c = d := by
+    rcases Int.lt_trichotomy c d with hlt | heq | hgt
+    · have hb0 : b = 0 :=
+        nz b (d - c) hb (by omega) (by have := ms b d c; omega)
+      have ha0 : 0 < a := by omega
+      rw [hb0] at k3
+      have hd0 : d = 0 := nz d a hd ha0 (by have := Int.mul_comm d a; omega)
+      omega
+    · exact heq
+    · have ha0 : a = 0 :=
+        nz a (c - d) ha (by omega) (by have := ms a c d; omega)
+      have hb0 : 0 < b := by omega
+      rw [ha0] at k4
+      have hc0 : c = 0 := nz c b hc hb0 (by have := Int.mul_comm c b; omega)
+      omega
+  refine ⟨?_, hcd⟩
+  rcases Int.lt_trichotomy a b with hlt | heq | hgt
+  · have hc0 : c = 0 :=
+      nz c (b - a) hc (by omega)
+        (by have h1 := ms c b a; have h2 := Int.mul_comm c b
+            have h3 := Int.mul_comm c a; omega)
+    omega
+  · exact heq
+  · have hd0 : d = 0 :=
+      nz d (a - b) hd (by omega)
+        (by have h1 := ms d a b; have h2 := Int.mul_comm d a
+            have h3 := Int.mul_comm d b; omega)
+    omega
+
+/-! ## 4. The mixed equilibrium of the front game
+
+By `no_pure_equilibrium` there is no pure equilibrium. With mixed strategies
+(`SunTzu.GameTheory.Mixed`) there is exactly one: both sides choose each front
+with equal weight. This is 無形 made precise: the only stable way to attack is
+to be unpredictable. -/
+
+instance : FiniteActions Front where
+  all := [.left, .right]
+  complete := by
+    intro a
+    cases a <;> simp
+
+/-- Both sides choosing each front with equal weight is a mixed equilibrium. -/
+theorem equal_mix_is_mixed_equilibrium :
+    MixedNash FrontGame (fun _ => 1) (fun _ => 1) := by
+  refine ⟨by decide, by decide, ?_, ?_⟩
+  · intro a1
+    cases a1 <;> decide
+  · intro a2
+    cases a2 <;> decide
+
+/-- Its value is 0 for both players: concealment turns the visible-attack
+outcome (-1 for the attacker, `visible_attack_loses`) into a fair game. -/
+theorem equal_mix_value_is_zero :
+    mixed1 FrontGame (fun _ => 1) (fun _ => 1) = 0 ∧
+    mixed2 FrontGame (fun _ => 1) (fun _ => 1) = 0 := by
+  decide
+
+/-- Uniqueness: in every mixed equilibrium each side chooses both fronts with
+equal weight. Any bias is exploitable, so predictability has a price. -/
+theorem mixed_equilibrium_unique (m1 m2 : Mix Front)
+    (h : MixedNash FrontGame m1 m2) :
+    m1 .left = m1 .right ∧ m2 .left = m2 .right := by
+  have hp1 := h.pos1
+  have hp2 := h.pos2
+  have h1l := h.br1 .left
+  have h1r := h.br1 .right
+  have h2l := h.br2 .left
+  have h2r := h.br2 .right
+  simp [mass, pure1, pure2, mixed1, mixed2, FiniteActions.all, FrontGame,
+    defendersAt, attackerForce, defenderForce] at hp1 hp2 h1l h1r h2l h2r
+  have := front_key (m1 .left) (m1 .right) (m2 .left) (m2 .right)
+    (Int.ofNat_nonneg _) (Int.ofNat_nonneg _) (Int.ofNat_nonneg _)
+    (Int.ofNat_nonneg _) (by omega) (by omega) h1l h1r h2l h2r
+  omega
 
 end SunTzu.Chapter06

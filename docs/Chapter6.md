@@ -77,6 +77,8 @@ Scope: single agent. The opponent does not react to what the agent knows (see §
 | If the defender sees the attack, every subgame-perfect outcome costs the attacker the battle (-1) | `visible_attack_loses` |
 | Such an equilibrium exists (the theorem is not vacuous) | `visible_attack_equilibrium_exists` |
 | Equal mixing guarantees 0 against any reply | `equal_mix_guarantee` |
+| Equal mixing by both sides is a mixed equilibrium, with value 0 for both | `equal_mix_is_mixed_equilibrium`, `equal_mix_value_is_zero` |
+| It is the *only* mixed equilibrium: any bias in either side's weights is exploitable | `mixed_equilibrium_unique` |
 
 So being visible costs the attacker a full point here, and unpredictability is worth it. **Information is not always good: letting the opponent see your move can hurt.** This is the boundary of Part 0, which holds only for a single agent.
 
@@ -93,13 +95,13 @@ So being visible costs the attacker a full point here, and unpredictability is w
 
 - The ladder uses a two-fact world, uniform or hand-picked priors, and hand-chosen payoffs. The values 2, 1, 0 are not empirical.
 - 不殆 is formalized as "never below the status quo". Other readings (survival, bounded loss) are not tested.
-- Mixed strategies are not implemented. Unpredictability is shown by the absence of a pure equilibrium plus an equal-mix certificate, not by a mixed-equilibrium theorem.
+- Mixed strategies are implemented as unnormalised integer weights (`GameTheory/Mixed`) and checked only against pure deviations, which suffices because a mixed deviation is a weighted average of pure ones. Only two-action games are analysed; a general existence theorem for mixed equilibria is not proved.
 - The bait game is zero-sum with hand-picked payoffs. It shows that bait can defeat the strike-weakness rule, not how often it does.
 - Concentration is a per-front force-comparison rule. Terrain, tempo and attrition are not modelled.
 
 ## 6. Open questions
 
-1. Implement mixed strategies and prove the equal-mix is the unique mixed equilibrium of the front game.
+1. ~~Implement mixed strategies and prove the equal-mix is the unique mixed equilibrium of the front game.~~ Done (`mixed_equilibrium_unique`). Next: characterize all mixed equilibria of the bait game. By hand, they should be exactly those where the attacker holds and the defender baits with probability at least 2/5; this is not yet proved in Lean.
 2. Add a cost to knowledge. When does the ladder stop being worth climbing? (Chapter 13, 用間.)
 3. Incomplete information about whether a threat or a weakness is genuine (links 虛實 to Chapter 3 deterrence).
 4. Replace the uniform prior with a general one and characterize exactly when blind engagement is positive in expectation.

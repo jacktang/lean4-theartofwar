@@ -712,7 +712,7 @@ Exit criteria:
 
 ## Phase 2 — Chapter 3 as the First Complete Case Study
 
-**Status: done, one gap** (equilibrium existence is not yet proved; see §10.1)
+**Status: done** (the equilibrium-existence gap is closed; see §10.1)
 
 **Scope:** Formalize the relationship between conflict, incentives, and peaceful equilibrium.
 
@@ -904,8 +904,9 @@ These notes were written after formalizing Chapters 1, 2, 3, 4 and 6. They recor
 | Phase | Status | Where |
 |---|---|---|
 | 1. Foundations | Mostly done. Normal-form games, best response, Nash, dominance, sequential games, decision problems with signals, robust criteria. Utility and preference models and general constraints are not built. | `GameTheory/`, `Foundations/Decision`, `Optimization/Robust` |
-| 2. Chapter 3 | Done, one gap: theorems of the form "every subgame-perfect equilibrium has no attack" have no existence companion, and the indifference case `r = 0` is unproved. | `Chapter3.md` |
+| 2. Chapter 3 | Done. The earlier gap (existence of the equilibria the deterrence theorems quantify over, and the `r = 0` case) is closed: `deterrence_iff`. | `Chapter3.md` |
 | 3. Chapters 1, 2, 4 | Done (first pass). | `Chapter1.md`, `Chapter2.md`, `Chapter4.md` |
+| 4a. Foundations | In progress. Done: Chapter 3 gap closed; mixed strategies (`GameTheory/Mixed`) with the unique mixed equilibrium of Chapter 6's front game. Not done: extensive-form game type, probability and belief layer. | `Chapter3.md`, `Chapter6.md` |
 | 4. Chapters 5, 6, 7, 10 | Chapter 6 done (with the 知彼知己 ladder). Chapters 5, 7, 10 not started. | `Chapter6.md` |
 | 5-7 | Not started. Chapters 8 and 13 are still the original starter modules. | |
 

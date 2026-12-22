@@ -322,4 +322,60 @@ theorem nash_not_subgame_perfect :
     empty_threat_is_nash (-1),
     empty_threat_not_subgame_perfect (-1) (by decide)⟩
 
+
+/-! ### Non-vacuity and the exact threshold
+
+The two deterrence theorems above quantify over *all* subgame-perfect
+equilibria. The results below show such equilibria exist, and that `r = 0` is
+the exact knife-edge. -/
+
+/-- With a credible threat (`r > 0`), "peace, resist if attacked" is subgame
+perfect, so `credible_threat_deters` is not vacuous. -/
+theorem credible_threat_equilibrium_exists (r : Int) (hr : 0 < r) :
+    SubgamePerfect (deterrence r) .peace resistIfAttacked := by
+  refine ⟨empty_threat_is_nash r, ?_⟩
+  intro b1 alt
+  cases b1
+  · simp [deterrence]
+  · cases alt <;> simp [deterrence, resistIfAttacked] <;> omega
+
+/-- If resisting is no better than yielding (`r ≤ 0`), "attack, always yield"
+is subgame perfect. For `r < 0` this makes `empty_threat_fails` non-vacuous. -/
+theorem empty_threat_equilibrium_exists (r : Int) (hr : r ≤ 0) :
+    SubgamePerfect (deterrence r) .fight alwaysYield := by
+  refine ⟨⟨?_, ?_⟩, ?_⟩
+  · intro alt
+    cases alt <;> simp [toNormalForm, deterrence, alwaysYield]
+  · intro alt
+    cases h : alt .fight <;> simp [toNormalForm, deterrence, alwaysYield, h] <;> omega
+  · intro b1 alt
+    cases b1
+    · simp [deterrence, alwaysYield]
+    · cases alt <;> simp [deterrence, alwaysYield] <;> omega
+
+/-- Exact threshold: peace is the outcome of *every* subgame-perfect
+equilibrium if and only if the threat is strictly credible, `r > 0`. At
+`r = 0` the defender is indifferent and the attack equilibrium reappears. -/
+theorem deterrence_iff (r : Int) :
+    (∀ a1 s2, SubgamePerfect (deterrence r) a1 s2 → a1 = .peace) ↔ 0 < r := by
+  constructor
+  · intro h
+    refine Classical.byContradiction fun hr => ?_
+    have hr' : r ≤ 0 := by omega
+    have := h _ _ (empty_threat_equilibrium_exists r hr')
+    cases this
+  · intro hr a1 s2 hsp
+    exact (credible_threat_deters r hr a1 s2 hsp).1
+
+/-- At the knife-edge `r = 0` both outcomes are subgame perfect. -/
+theorem knife_edge_both_outcomes :
+    SubgamePerfect (deterrence 0) .peace resistIfAttacked ∧
+    SubgamePerfect (deterrence 0) .fight alwaysYield := by
+  refine ⟨?_, empty_threat_equilibrium_exists 0 (by decide)⟩
+  refine ⟨empty_threat_is_nash 0, ?_⟩
+  intro b1 alt
+  cases b1
+  · simp [deterrence]
+  · cases alt <;> simp [deterrence, resistIfAttacked]
+
 end SunTzu.GameTheory
