@@ -681,12 +681,17 @@ Each formalized principle should have a research record:
 | Counterexample | A model that violates a stronger claim |
 | Limitations | What the formalization does not capture |
 | Revised principle | A more precise formulation |
+| Textual fidelity | Does the source text already qualify the claim? Grade: literal, interpretive or straw-man (see §10.2) |
+| Non-vacuity | Existence of the objects the theorems quantify over (see §10.2) |
+| Result type | Definitional, lemma or substantive (see §10.2) |
 
 # 6. Proposed Development Roadmap
 
 The project should be developed incrementally. Each stage should produce a working Lean library and a meaningful research result.
 
 ## Phase 1 — Mathematical Foundation
+
+**Status: mostly done** (see §10.1)
 
 **Scope:** Build reusable formal structures.
 
@@ -706,6 +711,8 @@ Exit criteria:
 - Examples are separated from general mathematical definitions.
 
 ## Phase 2 — Chapter 3 as the First Complete Case Study
+
+**Status: done, one gap** (equilibrium existence is not yet proved; see §10.1)
 
 **Scope:** Formalize the relationship between conflict, incentives, and peaceful equilibrium.
 
@@ -727,6 +734,8 @@ Exit criteria:
 
 ## Phase 3 — Chapters 1, 2, and 4
 
+**Status: done** (first pass; see §10.1)
+
 **Scope:** Planning, cost, defense, and robustness.
 
 Deliverables:
@@ -738,6 +747,8 @@ Deliverables:
 - Counterexamples to simplistic optimization principles.
 
 ## Phase 4 — Chapters 5, 6, 7, and 10
+
+**Status: Chapter 6 done; 5, 7, 10 not started. Revised order proposed in §10.3.**
 
 **Scope:** Dynamic strategy, resource allocation, maneuvering, and environment.
 
@@ -856,6 +867,10 @@ We should adopt the following rules.
 5. **No confusing model correctness with real-world correctness.** Lean proves the formal model, not the historical or empirical interpretation.
 6. **No unnecessary abstraction.** Build reusable libraries only when they help multiple research cases.
 7. **Reproducibility.** Every example and theorem must compile with the declared Lean toolchain.
+8. **Non-vacuity.** A theorem of the form "every equilibrium satisfies P" needs a companion proof that an equilibrium exists.
+9. **Textual fidelity.** State what the source passage actually claims before refuting a reading of it. Do not attack a straw man.
+10. **Label the result type.** Mark each result as definitional, lemma or substantive. A chapter should contain at least one substantive result whose proof is not a single `decide` on one instance.
+11. **Say how often, not only whether.** Prefer parametric thresholds or exhaustive enumeration over a hand-picked counterexample when it is feasible.
 
 # 9. What Success Looks Like
 
@@ -877,3 +892,60 @@ A more meaningful outcome would be:
 > It is to make strategic claims precise enough that they can be tested, challenged, and improved.
 
 **Don't just prove the book; challenge it.**
+
+---
+
+# 10. Review Notes and Proposed Revisions (December 2026)
+
+These notes were written after formalizing Chapters 1, 2, 3, 4 and 6. They record what the work showed about the roadmap. They propose changes; they do not replace the sections above.
+
+## 10.1 Status snapshot
+
+| Phase | Status | Where |
+|---|---|---|
+| 1. Foundations | Mostly done. Normal-form games, best response, Nash, dominance, sequential games, decision problems with signals, robust criteria. Utility and preference models and general constraints are not built. | `GameTheory/`, `Foundations/Decision`, `Optimization/Robust` |
+| 2. Chapter 3 | Done, one gap: theorems of the form "every subgame-perfect equilibrium has no attack" have no existence companion, and the indifference case `r = 0` is unproved. | `Chapter3.md` |
+| 3. Chapters 1, 2, 4 | Done (first pass). | `Chapter1.md`, `Chapter2.md`, `Chapter4.md` |
+| 4. Chapters 5, 6, 7, 10 | Chapter 6 done (with the 知彼知己 ladder). Chapters 5, 7, 10 not started. | `Chapter6.md` |
+| 5-7 | Not started. Chapters 8 and 13 are still the original starter modules. | |
+
+## 10.2 What building five chapters showed
+
+1. **The source text often already contains the nuance.** 不殆 means "not in peril", not "wins". 勝可知，而不可為 ("victory can be known but not made") already separates being unbeatable from winning. The first version of Chapter 6 refuted "knowledge implies victory", which the text never claims. Hence the textual-fidelity rule (§8, rule 9).
+2. **Some roadmap targets are definitional.** "Dominant strategies form a Nash equilibrium" and "if the model is correct, maximizing the score maximizes the objective" hold by construction. They are useful lemmas but not findings. Hence the result-type label (rule 10).
+3. **Universal-claim refutations by one hand-picked example are weak evidence.** They show a claim can fail, not how easily. The stronger results so far were exact conditions: Chapter 2's marginal condition for extending a campaign, Chapter 3's threshold on the defender's payoff, Chapter 4's prior-dependence. Hence rule 11.
+4. **Vacuity is a real risk.** Quantifying over equilibria without proving any exists would make a theorem hold for the wrong reason. Hence rule 8.
+5. **Hand-picked numbers.** Every payoff table so far is illustrative. Results should be reported as properties of the model, never of warfare.
+6. **Prior knowledge is the recurring missing piece.** Chapters 4 and 6 both needed a prior or beliefs, and used integer weights as a stand-in.
+
+## 10.3 Proposed re-ordering of Phase 4 onward
+
+Order by shared mathematics rather than chapter number.
+
+**Phase 4a: foundations that several chapters need**
+- A probability and belief layer (`Information/`): start with integer weights, move to rationals or Mathlib once the decision in §10.4 is made.
+- Mixed strategies for normal-form games. Chapter 6's front game has no pure equilibrium; the unique mixed equilibrium is the natural theorem.
+- A genuine extensive-form game type (trees, histories, information sets). The current `Sequential.lean` supports exactly one move per player, which cannot express Chapter 3's ladder (上兵伐謀 → 伐交 → 伐兵 → 攻城) or any multi-stage chapter.
+- Close the Chapter 3 gap: equilibrium existence and the `r = 0` case.
+
+**Phase 4b: deception as the second flagship case study (Chapters 6, 9, 13)**
+Chapters 6, 9 and 13 together address 兵者，詭道也 (warfare is the way of deception). The cross-chapter theme "How can an agent distinguish genuine weakness from deliberate deception?" (§4) is an incomplete-information game, and Chapter 6's bait game is already a seed. Build this once, after the foundations, rather than three times.
+
+**Phase 4c: remaining dynamics and environment**
+- Chapter 5 (feedback and amplification) once a dynamic-system definition exists.
+- Chapters 7 and 10, as they stay informative.
+
+**Phase 5: Chapters 8 and 11** (adaptation and commitment) on top of the extensive-form and belief layers; Chapter 13's value of information can reuse `Foundations/Decision`.
+
+**Phase 6 and cross-chapter research: interleave.** Add one cross-chapter theorem at the end of each phase instead of leaving them all for the end. Chapter 12 is fairly self-contained and can move earlier.
+
+## 10.4 Engineering decisions to make
+
+1. **Mathlib.** Probability, graph shortest paths and recurrences are painful without it. Integer weights carried Chapters 1-6. Decide before Phase 4a. Cost: build time and cache availability.
+2. **Continuous integration.** Rule 7 (reproducibility) has no automation behind it. Add a workflow that runs `lake build` on each pull request.
+3. **Catalogue now, not in Phase 7.** Maintain a table of every theorem and counterexample with its result type, chapter and file, updated with each chapter.
+4. **Update §7 (architecture).** The suggested `Counterexamples/`, `BestResponse.lean`, `Nash.lean` and `Dominance.lean` files were not needed: counterexamples live in the chapter files and the game library is in `GameTheory/Basic.lean`. Rule 6 argues for keeping it that way, so the diagram should be updated to match.
+
+## 10.5 Chapters at risk of being toys
+
+Chapters 7 (shortest path), 10 (terrain labels) and 11 (the nine situations) risk becoming small models with no real finding. The roadmap already allows "undetermined" outcomes (§9). Use it freely: a chapter whose honest result is "this principle is not formalizable in a way that tests it" is a valid result, provided the reason is recorded.
