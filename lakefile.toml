@@ -1,9 +1,9 @@
 name = "sun-tzu-lean"
 version = "0.1.0"
-defaultTargets = ["SunTzu", "SunTzuProb"]
+defaultTargets = ["SunTzu"]
 
-# Mathlib is only imported by `SunTzuProb`. The core library `SunTzu` stays
-# dependency-free, so `lake build SunTzu` never builds Mathlib.
+# Mathlib provides rational probabilities, finite sums and `ring`/`linarith`.
+# Chapters that need only core Lean simply do not import it.
 [[require]]
 name = "mathlib"
 git = "https://github.com/leanprover-community/mathlib4"
@@ -11,6 +11,3 @@ rev = "v4.19.0"
 
 [[lean_lib]]
 name = "SunTzu"
-
-[[lean_lib]]
-name = "SunTzuProb"

@@ -1,3 +1,4 @@
+import SunTzu.Foundations.MathlibTools
 import SunTzu.Foundations.Decision
 import SunTzu.Foundations.Knowledge
 import SunTzu.GameTheory.Mixed
@@ -7,4 +8,5 @@ import SunTzu.Chapters.Chapter02_WagingWar
 import SunTzu.Chapters.Chapter03_NoBattle
 import SunTzu.Chapters.Chapter04_TacticalDispositions
 import SunTzu.Chapters.Chapter06_Knowledge
+import SunTzu.Chapters.Chapter08_Adaptation
 import SunTzu.Chapters.Chapter13_Intelligence

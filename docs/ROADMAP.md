@@ -942,7 +942,7 @@ Chapters 6, 9 and 13 together address 兵者，詭道也 (warfare is the way of 
 
 ## 10.4 Engineering decisions to make
 
-1. **Mathlib.** Probability, graph shortest paths and recurrences are painful without it. Integer weights carried Chapters 1-6. Decide before Phase 4a. Cost: build time and cache availability.
+1. **Mathlib. Decided (December 2026): adopted, in a single library `SunTzu`.** Chapters that need only core Lean do not import it. Original note: Probability, graph shortest paths and recurrences are painful without it. Integer weights carried Chapters 1-6. Decide before Phase 4a. Cost: build time and cache availability.
 2. **Continuous integration.** Rule 7 (reproducibility) has no automation behind it. Add a workflow that runs `lake build` on each pull request.
 3. **Catalogue now, not in Phase 7.** Maintain a table of every theorem and counterexample with its result type, chapter and file, updated with each chapter.
 4. **Update §7 (architecture).** The suggested `Counterexamples/`, `BestResponse.lean`, `Nash.lean` and `Dominance.lean` files were not needed: counterexamples live in the chapter files and the game library is in `GameTheory/Basic.lean`. Rule 6 argues for keeping it that way, so the diagram should be updated to match.

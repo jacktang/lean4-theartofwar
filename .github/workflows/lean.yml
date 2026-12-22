@@ -13,7 +13,7 @@ jobs:
 
       - name: No unfinished proofs
         run: |
-          if grep -rn --include=*.lean -E "\bsorry\b|\badmit\b" SunTzu SunTzuProb; then
+          if grep -rn --include=*.lean -E "\bsorry\b|\badmit\b" SunTzu; then
             echo "Found sorry/admit"; exit 1
           fi
 
