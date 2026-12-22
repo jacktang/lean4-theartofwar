@@ -74,10 +74,16 @@ lake --version
 ### 3. Build all modules
 
 ```bash
+lake exe cache get   # download the prebuilt Mathlib cache (once; saves ~40 minutes)
 lake build
 ```
 
 A successful build means Lean has checked the proofs in the imported modules.
+
+The project has two libraries:
+
+- `SunTzu` is dependency-free (core Lean only). `lake build SunTzu` does not need Mathlib.
+- `SunTzuProb` imports Mathlib (v4.19.0, matching the pinned toolchain) for probability, beliefs and dynamic programming. Run `lake exe cache get` first, otherwise Lake builds Mathlib from source.
 
 ### 4. Explore individual files
 
