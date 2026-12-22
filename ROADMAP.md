@@ -1,0 +1,879 @@
+# A Lean 4 Research Roadmap for Sun Tzu's *The Art of War*
+
+## Core Research Principle
+
+> **Don't just prove the book; challenge it.**
+
+We do not assume Sun Tzu is always right.  
+We do not assume Sun Tzu is wrong.
+
+We formalize his strategic claims, expose their assumptions, prove their valid consequences, and actively search for counterexamples.
+
+A successful counterexample is as valuable as a successful proof.
+
+The objective is not to translate *The Art of War* word by word into Lean 4. It is to build a mathematical and computational framework for examining its strategic principles.
+
+---
+
+# 1. Research Objectives
+
+The project aims to answer three questions:
+
+1. **What can we prove?** Under what assumptions are Sun Tzu's strategic principles mathematically valid?
+2. **What can we challenge?** Under what conditions do these principles fail?
+3. **What can we improve?** Can we derive more precise strategic principles by identifying missing assumptions and boundary conditions?
+
+The project will use Lean 4 as a formal verification environment.
+
+Lean can verify that a theorem follows from its formal definitions and assumptions. It cannot independently establish that those definitions accurately represent historical warfare or real-world strategic behavior.
+
+Therefore, every formal result should distinguish between:
+
+- The original strategic claim.
+- Our mathematical interpretation.
+- The assumptions required.
+- The formal proof.
+- Counterexamples and limitations.
+- The revised strategic principle, if necessary.
+
+# 2. Mathematical Foundations
+
+We will gradually develop reusable mathematical libraries.
+
+| Mathematical area | Purpose |
+|---|---|
+| Logic and set theory | Formalize propositions, assumptions, and relations |
+| Game theory | Model competing strategic agents and equilibria |
+| Decision theory | Model choices under uncertainty |
+| Probability theory | Model intelligence, deception, and uncertainty |
+| Optimization | Model resource allocation and strategic objectives |
+| Operations research | Model logistics, scheduling, and constraints |
+| Control theory | Model dynamic strategy and adaptation |
+| Information theory | Model information advantage and intelligence |
+| Robust optimization | Model uncertain environments and worst-case outcomes |
+| Mechanism design | Model incentives, alliances, and cooperation |
+
+## 2.1 Reusable formal structures
+
+The project should eventually include:
+
+- `StrategicAgent`
+- `Action`
+- `Strategy`
+- `Utility`
+- `NormalFormGame`
+- `ExtensiveFormGame`
+- `Information`
+- `Belief`
+- `Resource`
+- `Constraint`
+- `Objective`
+- `Environment`
+- `StrategicOutcome`
+
+These structures will support the formalization of individual chapters.
+
+# 3. Chapter-by-Chapter Roadmap
+
+## Chapter 1 — 始计 (Laying Plans)
+
+**Core question:** Can strategic success be evaluated before action begins?
+
+### Mathematical foundations
+- Multi-criteria decision analysis
+- Weighted utility functions
+- Constraint satisfaction
+- Sensitivity analysis
+- Decision theory
+
+### What we want to prove
+
+1. Under explicitly defined conditions, a strategy with a better evaluation score is preferable.
+2. If all relevant factors are correctly measured and weighted, maximizing the evaluation function maximizes the modeled objective.
+3. Feasibility constraints can eliminate strategies that appear attractive under an unconstrained evaluation.
+
+### What we want to challenge
+
+1. Are the five factors sufficient to evaluate strategic success?
+2. Can a strategy with a lower initial evaluation score outperform a higher-scoring strategy?
+3. Are the factors independent, or do they interact?
+4. Can incorrect weights produce systematically wrong decisions?
+5. Does an evaluation performed before action remain valid when the environment changes?
+
+### Lean 4 deliverables
+
+- Define a strategic evaluation model.
+- Prove basic properties of weighted evaluation.
+- Construct examples where rankings change under different weights.
+- Formalize feasibility and constraint violations.
+- Construct counterexamples to the claim that the highest initial score always wins.
+
+**Expected conclusion:** Planning is valuable, but its quality depends on the completeness of the model, the reliability of information, and the stability of assumptions.
+
+---
+
+## Chapter 2 — 作战 (Waging War)
+
+**Core question:** How do cost, duration, and resource consumption affect strategic success?
+
+### Mathematical foundations
+- Operations research
+- Resource allocation
+- Cost optimization
+- Dynamic programming
+- Time-dependent utility
+
+### What we want to prove
+
+1. Under a fixed resource budget, resource consumption limits the feasible duration of an operation.
+2. If costs accumulate over time and benefits remain unchanged, extending an operation reduces net utility.
+3. There are conditions under which minimizing operation duration maximizes net utility.
+
+### What we want to challenge
+
+1. Is a shorter operation always better?
+2. Can a longer operation produce a better outcome because of information accumulation or strategic positioning?
+3. Does resource efficiency necessarily imply strategic efficiency?
+4. Can investing more resources initially reduce total long-term cost?
+5. Is the cheapest strategy always the best strategy?
+
+### Lean 4 deliverables
+
+- Define resource budgets and consumption functions.
+- Model operation duration and cumulative costs.
+- Prove resource feasibility constraints.
+- Construct examples where longer operations outperform shorter ones.
+- Compare short-term and long-term utility.
+
+**Expected conclusion:** Duration and cost matter, but the optimal duration depends on how benefits, risks, and resource consumption evolve over time.
+
+---
+
+## Chapter 3 — 谋攻 (Attack by Stratagem)
+
+**Core question:** Under what conditions can victory without fighting be a stable strategic outcome?
+
+### Mathematical foundations
+- Normal-form game theory
+- Nash equilibrium
+- Dominant strategies
+- Incentive compatibility
+- Social welfare
+
+### What we want to prove
+
+1. If peaceful behavior is a best response for every player, mutual peace is a Nash equilibrium.
+2. If peaceful behavior is weakly dominant for both players, mutual peace is a Nash equilibrium.
+3. A stable peaceful outcome can exist without direct conflict.
+
+### What we want to challenge
+
+1. Is mutual peace always a Nash equilibrium?
+2. Can unilateral escalation be profitable?
+3. Can mutual peace be stable but socially inefficient?
+4. Can fighting be individually rational even when it is collectively harmful?
+5. Is avoiding conflict always preferable to fighting?
+
+### Initial counterexample: Game A
+
+| Player 1 | Player 2 | Utility 1 | Utility 2 |
+|---|---|---:|---:|
+| Peace | Peace | 3 | 3 |
+| Fight | Peace | 4 | 0 |
+| Peace | Fight | 0 | 4 |
+| Fight | Fight | 1 | 1 |
+
+Mutual peace is not a Nash equilibrium because either player can improve their payoff by unilaterally choosing to fight.
+
+### Contrasting example: Game B
+
+| Player 1 | Player 2 | Utility 1 | Utility 2 |
+|---|---|---:|---:|
+| Peace | Peace | 3 | 3 |
+| Fight | Peace | 0 | 2 |
+| Peace | Fight | 2 | 0 |
+| Fight | Fight | 1 | 1 |
+
+Here, peace is weakly dominant for both players, so mutual peace is a Nash equilibrium.
+
+### Lean 4 deliverables
+
+- Build a reusable normal-form game library.
+- Define best responses and Nash equilibrium.
+- Define dominant strategies.
+- Prove that dominant strategies form a Nash equilibrium.
+- Prove that mutual peace is not universally a Nash equilibrium.
+- Formalize the two counterexample games.
+- Investigate the difference between equilibrium stability and social optimality.
+
+**Expected conclusion:** The stability of peace depends on incentives and payoff structures, not merely on the desirability of peace.
+
+---
+
+## Chapter 4 — 军形 (Tactical Dispositions)
+
+**Core question:** Can strategic victory be guaranteed by first making oneself difficult to defeat?
+
+### Mathematical foundations
+- Safety and reliability engineering
+- Robust optimization
+- Minimax optimization
+- Constraint satisfaction
+- Risk analysis
+
+### What we want to prove
+
+1. A strategy satisfying all defined defensive constraints is feasible within the model.
+2. A strategy can reduce exposure to adverse outcomes without guaranteeing victory.
+3. Under specified assumptions, improving defensive robustness reduces worst-case loss.
+
+### What we want to challenge
+
+1. Does being difficult to defeat imply the ability to win?
+2. Can excessive defense prevent an agent from exploiting opportunities?
+3. Is minimizing worst-case loss always the best strategy?
+4. Can a robust strategy perform worse than an aggressive strategy under favorable conditions?
+5. Can defensive strength become a source of strategic rigidity?
+
+### Lean 4 deliverables
+
+- Define defensive feasibility.
+- Define worst-case loss.
+- Formalize robust strategy selection.
+- Prove conditions for bounded loss.
+- Construct examples where defensive stability does not imply victory.
+
+**Expected conclusion:** Defense can establish resilience, but resilience and victory are different objectives.
+
+---
+
+## Chapter 5 — 兵势 (Energy)
+
+**Core question:** How can a small initial advantage be amplified into a large strategic effect?
+
+### Mathematical foundations
+- Dynamical systems
+- Nonlinear systems
+- Control theory
+- Feedback loops
+- Combinatorial optimization
+
+### What we want to prove
+
+1. Under certain conditions, coordinated actions produce greater effects than isolated actions.
+2. A positive feedback system can amplify an initial advantage.
+3. Timing and coordination can change the outcome even when total resources remain constant.
+
+### What we want to challenge
+
+1. Does concentration of force always outperform dispersion?
+2. Can feedback amplify errors as well as advantages?
+3. Does momentum always persist?
+4. Can an apparently strong position collapse because of instability?
+5. Can decentralized coordination outperform centralized control?
+
+### Lean 4 deliverables
+
+- Define a dynamic strategic system.
+- Model amplification and feedback.
+- Prove properties of selected recurrence relations.
+- Model coordination effects.
+- Construct examples of positive and negative feedback.
+
+**Expected conclusion:** Strategic momentum is a dynamic property. It can amplify advantages, but it can also amplify mistakes and instability.
+
+---
+
+## Chapter 6 — 虚实 (Weaknesses and Strengths)
+
+**Core question:** How can an agent exploit the distribution of an opponent's resources and attention?
+
+### Mathematical foundations
+- Resource allocation
+- Optimization
+- Game theory
+- Information asymmetry
+- Adversarial decision-making
+
+### What we want to prove
+
+1. Under limited resources, allocating effort toward an opponent's weakest point can improve expected utility.
+2. An agent's allocation strategy affects the opponent's available responses.
+3. Diversion can create an opportunity when an opponent has limited response capacity.
+
+### What we want to challenge
+
+1. Is attacking the weakest point always optimal?
+2. Can a seemingly weak position be a deliberate trap?
+3. Can concentrating resources create vulnerabilities elsewhere?
+4. Is deception necessary for exploiting an opponent's allocation?
+5. Can an opponent deliberately expose a weakness to manipulate our decisions?
+
+### Lean 4 deliverables
+
+- Define resource allocation games.
+- Model strategic vulnerabilities.
+- Prove selected allocation properties.
+- Model deceptive and adversarial configurations.
+- Construct counterexamples to naive weakest-point strategies.
+
+**Expected conclusion:** Weakness and strength are relational and context-dependent. Their strategic value depends on how both sides allocate resources and react.
+
+---
+
+## Chapter 7 — 军争 (Military Maneuvering)
+
+**Core question:** How should an agent balance speed, distance, resources, and coordination?
+
+### Mathematical foundations
+- Graph theory
+- Shortest-path algorithms
+- Scheduling
+- Multi-agent coordination
+- Time-dependent optimization
+
+### What we want to prove
+
+1. Under fixed travel costs, a shortest feasible route minimizes travel distance.
+2. A route with minimum distance need not minimize total operational cost.
+3. Coordination constraints can change the optimal route or schedule.
+
+### What we want to challenge
+
+1. Is the shortest route always the best route?
+2. Can a slower route provide a strategic advantage?
+3. Does faster movement always improve the probability of success?
+4. Can coordination costs outweigh the benefits of speed?
+5. Can an opponent manipulate route selection?
+
+### Lean 4 deliverables
+
+- Define a strategic graph.
+- Formalize paths and route costs.
+- Prove shortest-path properties for restricted models.
+- Add time and resource constraints.
+- Construct examples where the shortest path is strategically inferior.
+
+**Expected conclusion:** Maneuvering is a multi-objective optimization problem, not merely a problem of minimizing distance or time.
+
+---
+
+## Chapter 8 — 九变 (Variation in Tactics)
+
+**Core question:** When should an agent abandon its original plan and adapt?
+
+### Mathematical foundations
+- Decision theory
+- Markov decision processes
+- Dynamic programming
+- Reinforcement learning
+- Switching-cost optimization
+
+### What we want to prove
+
+1. Under changing environmental conditions, a fixed strategy can become suboptimal.
+2. If the expected benefit of switching exceeds the switching cost, adaptation can improve utility.
+3. A strategy that is optimal in one state need not remain optimal in another.
+
+### What we want to challenge
+
+1. Is adapting quickly always beneficial?
+2. Can frequent strategy changes reduce performance?
+3. Can switching costs make commitment optimal?
+4. Can an agent overreact to noisy information?
+5. Is a fixed strategy sometimes more robust than an adaptive one?
+
+### Lean 4 deliverables
+
+- Define state-dependent strategies.
+- Model switching costs.
+- Prove conditions for beneficial adaptation.
+- Formalize simple Markov decision processes.
+- Construct counterexamples involving noisy observations and over-adaptation.
+
+**Expected conclusion:** Adaptability is valuable when environmental changes are meaningful and switching costs are properly considered.
+
+---
+
+## Chapter 9 — 行军 (The Army on the March)
+
+**Core question:** What can be inferred from observable behavior and environmental signals?
+
+### Mathematical foundations
+- Bayesian inference
+- Statistical decision theory
+- Signal detection
+- Probabilistic reasoning
+- Observability
+
+### What we want to prove
+
+1. Under specified probabilistic assumptions, observations can update beliefs about hidden states.
+2. Reliable signals can improve decision quality.
+3. Multiple independent observations can provide more evidence than a single observation.
+
+### What we want to challenge
+
+1. Are observed signals reliable indicators of hidden intentions?
+2. Can multiple signals be correlated and therefore misleading?
+3. Can an opponent deliberately manipulate observable behavior?
+4. Can false positives lead to worse decisions than missing a signal?
+5. Is more information always better?
+
+### Lean 4 deliverables
+
+- Define hidden states and observable signals.
+- Formalize Bayesian updates.
+- Model false positives and false negatives.
+- Prove selected properties of posterior beliefs.
+- Construct examples of misleading signals and correlated evidence.
+
+**Expected conclusion:** Observation supports inference, but inference depends on the reliability, independence, and interpretation of evidence.
+
+---
+
+## Chapter 10 — 地形 (Terrain)
+
+**Core question:** How does the environment constrain and shape strategic choices?
+
+### Mathematical foundations
+- Graph theory
+- Spatial optimization
+- Constraint programming
+- Risk modeling
+- Environmental decision theory
+
+### What we want to prove
+
+1. Environmental constraints can change the set of feasible strategies.
+2. A strategy optimal in one environment may be infeasible or suboptimal in another.
+3. The value of a position depends on both its properties and the agents' objectives.
+
+### What we want to challenge
+
+1. Can a favorable position become unfavorable after conditions change?
+2. Is the same terrain equally advantageous to both sides?
+3. Can environmental complexity make a theoretically optimal strategy impractical?
+4. Does environmental advantage compensate for inferior resources?
+5. Can an agent exploit an opponent's assumptions about the environment?
+
+### Lean 4 deliverables
+
+- Define environments and terrain graphs.
+- Model accessibility and movement constraints.
+- Formalize environment-dependent utility.
+- Prove feasibility changes under environmental constraints.
+- Construct examples where the same position has different values for different agents.
+
+**Expected conclusion:** The environment is not merely a background condition; it is part of the strategic system.
+
+---
+
+## Chapter 11 — 九地 (The Nine Situations)
+
+**Core question:** How should strategy change according to the agent's position and commitment?
+
+### Mathematical foundations
+- State machines
+- Game theory
+- Decision theory
+- Behavioral economics
+- Dynamic optimization
+
+### What we want to prove
+
+1. Different strategic states can rationally require different actions.
+2. Commitment can alter incentives and future choices.
+3. Under certain conditions, limited options can increase coordination or commitment.
+
+### What we want to challenge
+
+1. Does removing retreat options always improve commitment?
+2. Can extreme pressure produce irrational or destructive behavior?
+3. Is a unified response always better than individual flexibility?
+4. Can commitment become a sunk-cost trap?
+5. Can an opponent manipulate the conditions that determine our strategic state?
+
+### Lean 4 deliverables
+
+- Define strategic states and transitions.
+- Model commitment and available actions.
+- Formalize state-dependent policies.
+- Prove selected properties of commitment.
+- Construct counterexamples where commitment reduces expected utility.
+
+**Expected conclusion:** Commitment can strengthen coordination, but it can also eliminate valuable options and create irreversible risks.
+
+---
+
+## Chapter 12 — 火攻 (Attack by Fire)
+
+**Core question:** How should an agent evaluate actions with delayed effects, externalities, and uncontrollable consequences?
+
+### Mathematical foundations
+- Risk analysis
+- Causal modeling
+- Dynamic systems
+- Externality modeling
+- Stochastic optimization
+
+### What we want to prove
+
+1. Actions with indirect effects require broader outcome modeling.
+2. A strategy with high immediate utility can have negative long-term utility.
+3. Under defined risk assumptions, accounting for externalities can change the optimal decision.
+
+### What we want to challenge
+
+1. Can an action's consequences be reliably controlled?
+2. Can a successful immediate action create a larger future risk?
+3. Is a high-impact strategy necessarily better than a low-impact one?
+4. Can externalities outweigh the intended benefits?
+5. Can the same action benefit one agent while harming another?
+
+### Lean 4 deliverables
+
+- Define actions with direct and indirect effects.
+- Model delayed consequences.
+- Formalize expected utility and risk.
+- Prove selected conditions for long-term optimality.
+- Construct examples where immediate success produces long-term failure.
+
+**Expected conclusion:** Strategic actions must be evaluated by their complete consequences, not only their immediate effects.
+
+---
+
+## Chapter 13 — 用间 (The Use of Spies)
+
+**Core question:** How does information acquisition change strategic decision-making?
+
+### Mathematical foundations
+- Information theory
+- Bayesian decision theory
+- Value of information
+- Statistical inference
+- Information economics
+
+### What we want to prove
+
+1. Under appropriate assumptions, additional information cannot reduce the optimal expected utility when it can be ignored at no cost.
+2. Information acquisition can improve decision quality when it changes the selected action.
+3. The value of information depends on its reliability and acquisition cost.
+
+### What we want to challenge
+
+1. Is more information always better?
+2. Can inaccurate intelligence be worse than having no intelligence?
+3. Can information become obsolete before it is used?
+4. Can an adversary manipulate intelligence channels?
+5. Is information worth acquiring when its cost exceeds its expected benefit?
+6. Can an agent make worse decisions because it over-trusts intelligence?
+
+### Lean 4 deliverables
+
+- Define information channels and observations.
+- Formalize beliefs and Bayesian updates.
+- Define expected value of information.
+- Prove value-of-information properties under explicit assumptions.
+- Construct examples of misleading or costly intelligence.
+- Model strategic deception and information manipulation.
+
+**Expected conclusion:** Information has strategic value only when its quality, timing, cost, and impact on decisions are properly understood.
+
+---
+
+# 4. Cross-Chapter Research Questions
+
+Some of the most interesting questions cannot be answered by studying chapters independently.
+
+We should create a second research layer that examines connections between the chapters.
+
+| Research theme | Related chapters | Research question |
+|---|---|---|
+| Strategy and incentives | 1, 3, 4 | Can a strategically superior plan remain stable when incentives conflict? |
+| Cost and sustainability | 2, 4, 12 | Can a successful strategy be economically unsustainable? |
+| Information and deception | 6, 9, 13 | How can an agent distinguish genuine weakness from deliberate deception? |
+| Adaptation and commitment | 8, 11 | When is flexibility better than commitment? |
+| Environment and optimization | 7, 10 | Can a locally optimal maneuver be globally suboptimal? |
+| Feedback and uncertainty | 5, 8, 9 | How does uncertainty affect the stability of strategic adaptation? |
+| Intelligence and action | 1, 9, 13 | When is additional information worth its acquisition cost? |
+| Victory and welfare | 3, 4, 12 | Can winning a conflict produce a worse overall outcome? |
+
+# 5. Formal Research Methodology
+
+Every chapter should follow the same research process.
+
+## Step 1 — Extract the strategic principle
+
+Identify a specific statement or principle from the chapter.
+
+Do not attempt to formalize an entire chapter as one theorem.
+
+## Step 2 — Translate it into a mathematical hypothesis
+
+For example:
+
+"Winning without fighting is always the best strategy."
+
+Possible formal interpretation:
+
+- Peace is a stable equilibrium.
+- Peace maximizes individual utility.
+- Peace maximizes total social welfare.
+
+These are different claims and must not be conflated.
+
+## Step 3 — Define assumptions
+
+Explicitly state:
+
+- Number of agents.
+- Available actions.
+- Utility functions.
+- Information available to each agent.
+- Environmental constraints.
+- Time horizon.
+- Risk preferences.
+
+## Step 4 — Prove conditional theorems
+
+Prove what follows from the assumptions.
+
+A theorem should communicate its assumptions, not hide them.
+
+## Step 5 — Search for counterexamples
+
+Try to construct the smallest possible model that violates the proposed universal claim.
+
+Useful techniques include:
+
+- Finite enumeration.
+- Exhaustive search over small games.
+- Boundary-case analysis.
+- Alternative utility functions.
+- Adversarial environments.
+- Changes to uncertainty assumptions.
+
+## Step 6 — Refine the strategic principle
+
+If a universal statement fails, determine whether a more precise conditional statement survives.
+
+For example:
+
+Original claim:
+
+"Peace is always preferable."
+
+Refined claim:
+
+"Mutual peace is a stable equilibrium when neither player can improve their utility through unilateral escalation."
+
+## Step 7 — Record the research result
+
+Each formalized principle should have a research record:
+
+| Field | Description |
+|---|---|
+| Original principle | The source statement |
+| Formal hypothesis | Mathematical interpretation |
+| Assumptions | Conditions of the model |
+| Theorem | What has been proved |
+| Counterexample | A model that violates a stronger claim |
+| Limitations | What the formalization does not capture |
+| Revised principle | A more precise formulation |
+
+# 6. Proposed Development Roadmap
+
+The project should be developed incrementally. Each stage should produce a working Lean library and a meaningful research result.
+
+## Phase 1 — Mathematical Foundation
+
+**Scope:** Build reusable formal structures.
+
+Deliverables:
+
+- Basic logic and definitions.
+- Utility and preference models.
+- Finite action spaces.
+- Normal-form games.
+- Basic optimization and constraints.
+- Counterexample patterns.
+
+Exit criteria:
+
+- `lake build` succeeds.
+- Definitions are reusable across chapters.
+- Examples are separated from general mathematical definitions.
+
+## Phase 2 — Chapter 3 as the First Complete Case Study
+
+**Scope:** Formalize the relationship between conflict, incentives, and peaceful equilibrium.
+
+Deliverables:
+
+- Nash equilibrium.
+- Best responses.
+- Dominant strategies.
+- Game A and Game B.
+- Proof that peace is not universally a Nash equilibrium.
+- Proof that peace can be a Nash equilibrium.
+- Exploration of social welfare versus equilibrium stability.
+
+Exit criteria:
+
+- All proofs compile.
+- Counterexamples are explicit.
+- The chapter has a written mathematical conclusion.
+
+## Phase 3 — Chapters 1, 2, and 4
+
+**Scope:** Planning, cost, defense, and robustness.
+
+Deliverables:
+
+- Multi-criteria evaluation.
+- Resource constraints.
+- Time-dependent cost.
+- Robustness and worst-case loss.
+- Counterexamples to simplistic optimization principles.
+
+## Phase 4 — Chapters 5, 6, 7, and 10
+
+**Scope:** Dynamic strategy, resource allocation, maneuvering, and environment.
+
+Deliverables:
+
+- Dynamic systems.
+- Allocation models.
+- Graph-based movement.
+- Environment-dependent constraints.
+- Examples of local versus global optimality.
+
+## Phase 5 — Chapters 8, 9, 11, and 13
+
+**Scope:** Adaptation, observation, commitment, and intelligence.
+
+Deliverables:
+
+- State-dependent policies.
+- Bayesian inference.
+- Information channels.
+- Value of information.
+- Switching costs.
+- Commitment models.
+
+## Phase 6 — Chapter 12 and Cross-Chapter Research
+
+**Scope:** Delayed effects, externalities, and strategic consequences.
+
+Deliverables:
+
+- Dynamic risk models.
+- Causal dependencies.
+- Long-term utility.
+- Cross-chapter theorems.
+- A collection of formal counterexamples.
+
+## Phase 7 — Research Synthesis
+
+**Scope:** Produce a formal research companion to *The Art of War*.
+
+Deliverables:
+
+- A Lean 4 library organized by chapter.
+- A theorem and counterexample catalogue.
+- Mathematical explanations of each result.
+- A research report documenting which principles survive formal examination.
+- A list of open questions.
+
+# 7. Project Architecture
+
+Suggested initial structure:
+
+```text
+SunTzuLean/
+├── lakefile.toml
+├── lean-toolchain
+├── SunTzu.lean
+│
+├── SunTzu/
+│   ├── Foundations/
+│   │   ├── Utility.lean
+│   │   ├── Strategy.lean
+│   │   ├── Decision.lean
+│   │   └── Constraints.lean
+│   │
+│   ├── GameTheory/
+│   │   ├── Basic.lean
+│   │   ├── BestResponse.lean
+│   │   ├── Nash.lean
+│   │   └── Dominance.lean
+│   │
+│   ├── Optimization/
+│   │   ├── Basic.lean
+│   │   ├── Robust.lean
+│   │   └── Dynamic.lean
+│   │
+│   ├── Information/
+│   │   ├── Probability.lean
+│   │   ├── Bayesian.lean
+│   │   └── ValueOfInformation.lean
+│   │
+│   ├── Chapters/
+│   │   ├── Chapter01_Planning.lean
+│   │   ├── Chapter02_WagingWar.lean
+│   │   ├── Chapter03_NoBattle.lean
+│   │   ├── Chapter04_TacticalDispositions.lean
+│   │   ├── Chapter05_Energy.lean
+│   │   ├── Chapter06_WeaknessesAndStrengths.lean
+│   │   ├── Chapter07_Maneuvering.lean
+│   │   ├── Chapter08_Variation.lean
+│   │   ├── Chapter09_ArmyOnTheMarch.lean
+│   │   ├── Chapter10_Terrain.lean
+│   │   ├── Chapter11_NineSituations.lean
+│   │   ├── Chapter12_FireAttack.lean
+│   │   └── Chapter13_Intelligence.lean
+│   │
+│   └── Counterexamples/
+│       ├── Chapter01.lean
+│       ├── Chapter02.lean
+│       ├── Chapter03.lean
+│       └── ...
+│
+└── README.md
+```
+
+The architecture is provisional. We should avoid building an overly abstract framework before the first few case studies reveal which abstractions are genuinely reusable.
+
+# 8. Research Quality Standards
+
+We should adopt the following rules.
+
+1. **No theorem without assumptions.** Every theorem must make its assumptions explicit.
+2. **No universal claim without counterexample search.** Attempt to falsify every broad strategic statement.
+3. **No hidden interpretation.** Explain how the original principle was translated into mathematics.
+4. **No confusing stability with optimality.** Nash equilibrium, social welfare, and individual utility are distinct.
+5. **No confusing model correctness with real-world correctness.** Lean proves the formal model, not the historical or empirical interpretation.
+6. **No unnecessary abstraction.** Build reusable libraries only when they help multiple research cases.
+7. **Reproducibility.** Every example and theorem must compile with the declared Lean toolchain.
+
+# 9. What Success Looks Like
+
+The project should not aim to prove that Sun Tzu was right about everything.
+
+A more meaningful outcome would be:
+
+- Some principles are proved under clearly defined assumptions.
+- Some universal claims are refuted by counterexamples.
+- Some principles are found to be incomplete.
+- Some principles are refined into more precise conditional statements.
+- Some strategic ideas are connected to modern mathematical disciplines.
+- The resulting Lean library becomes a reusable framework for formal strategic reasoning.
+
+## Final Research Philosophy
+
+> The purpose of formalization is not to turn ancient wisdom into unquestionable mathematics.
+>
+> It is to make strategic claims precise enough that they can be tested, challenged, and improved.
+
+**Don't just prove the book; challenge it.**
