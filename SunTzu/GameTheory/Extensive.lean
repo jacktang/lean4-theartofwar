@@ -152,7 +152,7 @@ theorem bi_isSPE : ∀ t : Tree A, t.WF → t.IsSPE t.bi := by
     · intro b hb
       rw [hs, hs, hroot, outcome_bi _ (hwf.2 _ hb),
         outcome_bi _ (hwf.2 _ (pick_mem p acts _ hwf.1))]
-      exact pick_max p acts _ hwf.1 b hb
+      exact pick_max p acts (fun a => (next a).val) hwf.1 b hb
     · intro b hb
       rw [hs]; exact ih b (hwf.2 b hb)
 
