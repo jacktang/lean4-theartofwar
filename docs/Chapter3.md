@@ -443,6 +443,17 @@ A possible results table:
 | 兵無常勢 | Adaptive strategies are always superior | Requires conditions | Depends on environment and adaptation costs |
 | 用間 | More intelligence improves decisions | Requires conditions | Depends on signal reliability and information costs |
 
+## 13a. The ladder as a game tree (`Chapter03Ladder.lean`)
+
+With the extensive-form type (`GameTheory/Extensive.lean`, backward induction proved subgame perfect) the ladder 謀 → 交 → 兵 is modelled directly. At each of three rungs the aggressor stops or presses; the defender yields or holds. Prize 10, pressing costs 1, 2, 4, yielding costs the defender 7, 8, 9; the final battle differs by defender type.
+
+| Defender | Backward-induction outcome | Result type |
+|---|---|---|
+| Weak | Aggressor presses at rung 1, defender yields: (9, −7) | Proven (`ladder_weak_val`) |
+| Resolute | Aggressor stops at rung 1: (0, 0) | Proven (`ladder_resolute_val`) |
+
+The battle never occurs on the equilibrium path in either case, which is the formal reading of 不戰而屈人之兵. The deterrence game of §6.9 is re-solved on the tree: credible threat (r > 0) gives peace (2, 3); an empty threat (r < 0) gives (4, 0). Caveat: the numbers are illustrative, so this shows the mechanism is coherent, not that the real ladder has these costs.
+
 ## 14. Final vision
 
 The ambition is to turn *The Art of War* into a formal research playground for strategic reasoning.
