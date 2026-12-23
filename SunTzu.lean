@@ -2,6 +2,8 @@ import SunTzu.Foundations.MathlibTools
 import SunTzu.Foundations.Decision
 import SunTzu.Foundations.Knowledge
 import SunTzu.GameTheory.Mixed
+import SunTzu.GameTheory.Extensive
+import SunTzu.GameTheory.Chapter03Ladder
 import SunTzu.Optimization.Robust
 import SunTzu.Chapters.Chapter01_Planning
 import SunTzu.Chapters.Chapter02_WagingWar
