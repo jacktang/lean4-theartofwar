@@ -908,7 +908,7 @@ These notes were written after formalizing Chapters 1, 2, 3, 4 and 6. They recor
 | 3. Chapters 1, 2, 4 | Done (first pass). | `Chapter1.md`, `Chapter2.md`, `Chapter4.md` |
 | 4a. Foundations | In progress. Done: Chapter 3 gap closed; mixed strategies (`GameTheory/Mixed`) with the unique mixed equilibrium of Chapter 6's front game. Extensive-form (perfect information) game trees with backward induction (`GameTheory/Extensive`, proved `bi_isSPE`) and Chapter 3's deterrence game and 謀→交→兵 escalation ladder on top of it (`GameTheory/Chapter03Ladder`). Not done: imperfect information (information sets), probability and belief layer. | `Chapter3.md`, `Chapter6.md` |
 | 4. Chapters 5, 6, 7, 10 | Chapter 6 done (with the 知彼知己 ladder). Chapters 5, 7, 10 not started. | `Chapter6.md` |
-| 5-7 | Chapter 8 done (one file, `Known` and `Noisy` parts, `Chapter8.md`). Chapter 13 is still the original starter module; others not started. | `Chapter8.md` |
+| 5-7 | Chapter 8 done (one file, `Known` and `Noisy` parts, `Chapter8.md`). Chapter 13 first pass: value of a spy, 反間 (`Chapter13.md`); others not started. | `Chapter8.md`, `Chapter13.md` |
 
 ## 10.2 What building five chapters showed
 
