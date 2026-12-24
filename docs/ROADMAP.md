@@ -950,3 +950,120 @@ Chapters 6, 9 and 13 together address 兵者，詭道也 (warfare is the way of 
 ## 10.5 Chapters at risk of being toys
 
 Chapters 7 (shortest path), 10 (terrain labels) and 11 (the nine situations) risk becoming small models with no real finding. The roadmap already allows "undetermined" outcomes (§9). Use it freely: a chapter whose honest result is "this principle is not formalizable in a way that tests it" is a valid result, provided the reason is recorded.
+
+## 11. Proof map
+
+Three views of the same project: the module dependency layers, the general's decision flow through the book, and the verdicts on the book's claims. Status colours in the diagrams: green = proven, amber = conditional or partial, grey = not started. Update this section whenever a chapter changes status.
+
+### 11.1 Module layers (dependency graph, not a tree)
+
+A module may have several parents (for example `Mixed` is used by Chapter 6, `Decision` by `Knowledge` and `Robust`), so the shape is a DAG.
+
+```mermaid
+flowchart TD
+  L0["Layer 0: Mathlib and core Lean"]
+  subgraph L1["Layer 1: foundations"]
+    Dec["Foundations/Decision"]
+    GTB["GameTheory/Basic"]
+    Inf["Information/ (planned: beliefs, probability)"]
+  end
+  subgraph L2["Layer 2: extensions"]
+    Know["Foundations/Knowledge"]
+    Rob["Optimization/Robust"]
+    Seq["GameTheory/Sequential"]
+    Mix["GameTheory/Mixed"]
+    Ext["GameTheory/Extensive"]
+    C3G["GameTheory/Chapter03Games"]
+  end
+  subgraph L3["Layer 3: chapters"]
+    C1["Ch1 Planning"]
+    C2["Ch2 Waging War"]
+    C3["Ch3 No Battle"]
+    C3L["Ch3 Ladder"]
+    C4["Ch4 Dispositions"]
+    C6["Ch6 Weak and Strong"]
+    C8["Ch8 Adaptation"]
+    C13["Ch13 Spies"]
+  end
+  X["Layer 4: deception (Ch6, 9, 13), planned"]
+  L0 --> L1
+  Dec --> Know
+  Dec --> Rob
+  GTB --> Seq
+  GTB --> Mix
+  GTB --> C3G
+  Seq --> C3G
+  Rob --> C4
+  GTB --> C3
+  Seq --> C3
+  C3G --> C3
+  Ext --> C3L
+  GTB --> C6
+  Seq --> C6
+  Mix --> C6
+  Mix --> X
+  Ext --> X
+  Inf --> X
+  C6 --> X
+  C13 --> X
+  classDef done fill:#d4edda,stroke:#2e7d32;
+  classDef part fill:#fff3cd,stroke:#b8860b;
+  classDef todo fill:#e9ecef,stroke:#6c757d;
+  class Dec,GTB,Know,Rob,Seq,Mix,Ext,C3G,C1,C2,C3,C3L,C4,C6,C8 done;
+  class C13 part;
+  class Inf,X todo;
+```
+
+### 11.2 The general's decision flow (book order of reasoning)
+
+Knowledge (Chapter 13) is logically step 0 because it feeds every other decision; the book places it last.
+
+```mermaid
+flowchart TD
+  S13["0. Know first: spies (13)"]
+  S1["1. Fight at all? Five factors (1)"]
+  S2["2. Can I afford a long war? (2)"]
+  S3["3. Win without battle? Plan > alliances > army > siege (3)"]
+  S4["4. Be unbeatable first, wait for his opening (4)"]
+  S5["5. Momentum (5)"]
+  S6["6. Concentrate where he is weak, hide myself (6)"]
+  S7["7. Contest the ground, move fast (7)"]
+  S8["8. Adapt, break rules when needed (8)"]
+  S9["9-11. Read signs, terrain, commitment (9, 10, 11)"]
+  S12["12. Fire attack, only when conditions fit (12)"]
+  S13 --> S1 --> S2 --> S3 --> S4 --> S6 --> S8
+  S4 --> S5
+  S6 --> S7
+  S8 --> S9 --> S12
+  classDef done fill:#d4edda,stroke:#2e7d32;
+  classDef part fill:#fff3cd,stroke:#b8860b;
+  classDef todo fill:#e9ecef,stroke:#6c757d;
+  class S1,S2,S3,S4,S6,S8 done;
+  class S13 part;
+  class S5,S7,S9,S12 todo;
+```
+
+| Step | Repo result |
+|---|---|
+| 0. Spies (13) | Proven: an informed commander is never worse off (`bayes_ge_no_spy`); a known double agent is as valuable as a truthful spy; an unrecognised one is worse than no spy (example). Spy type is still a known parameter. |
+| 1. Planning (1) | Proven: a weighted score can say "go" while the weakest link says "no". |
+| 2. Cost of war (2) | Proven: extend a campaign only if marginal gain exceeds marginal cost; the optimum is interior. |
+| 3. No battle (3) | Proven: deterrence works iff the threat is credible (`deterrence_iff`). Refuted: "peace is always an equilibrium". Ladder on a game tree: battle is never played. |
+| 4. Dispositions (4) | Proven: maximin, expected value and regret can disagree; defence alone never wins (勝可知而不可為). |
+| 6. Weak and strong (6) | Proven: the front game has no pure equilibrium, and its mixed equilibrium is unique. Refuted: "knowledge guarantees victory" (the text claims only 不殆). Open: mixed equilibria of the bait game. |
+| 8. Adaptation (8) | Proven: switching-cost thresholds (follow, partly switch, hold). Refuted: "always follow the signal". |
+| 5, 7, 9, 10, 11, 12 | Not started. |
+
+### 11.3 Challenge map: verdicts on the book's claims
+
+| Claim | Verdict | Condition or note |
+|---|---|---|
+| Know yourself and the enemy and you are not in peril | Holds | 不殆 only; fails to give victory |
+| Knowledge guarantees victory | Refuted | The book does not claim it |
+| Win without fighting | Conditional | The threat must be credible (r > 0) |
+| Peace is always stable | Refuted | Fails when the threat is empty |
+| Always adapt | Conditional | Depends on the switching cost |
+| Always follow the signal | Refuted | A noisy signal is not always worth following |
+| More intelligence is always better | Conditional | Holds if the commander knows the spy's type |
+
+Tags: Proven, Conditional, Refuted, Undetermined, as in §9. Illustrative payoffs are not findings about warfare.
