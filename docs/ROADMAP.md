@@ -908,7 +908,7 @@ These notes were written after formalizing Chapters 1, 2, 3, 4 and 6. They recor
 | 3. Chapters 1, 2, 4 | Done (first pass). | `Chapter1.md`, `Chapter2.md`, `Chapter4.md` |
 | 4a. Foundations | In progress. Done: Chapter 3 gap closed; mixed strategies (`GameTheory/Mixed`) with the unique mixed equilibrium of Chapter 6's front game. Extensive-form (perfect information) game trees with backward induction (`GameTheory/Extensive`, proved `bi_isSPE`) and Chapter 3's deterrence game and 謀→交→兵 escalation ladder on top of it (`GameTheory/Chapter03Ladder`). Not done: imperfect information (information sets), probability and belief layer. | `Chapter3.md`, `Chapter6.md` |
 | 4. Chapters 5, 6, 7, 10 | Chapter 6 done (with the 知彼知己 ladder). Chapters 5, 7, 10 not started. | `Chapter6.md` |
-| 5-7 | Chapter 8 done (one file, `Known` and `Noisy` parts, `Chapter8.md`). Chapter 13 first pass: value of a spy, 反間 (`Chapter13.md`); others not started. | `Chapter8.md`, `Chapter13.md` |
+| 5-7 | Chapter 8 done (one file, `Known` and `Noisy` parts, `Chapter8.md`). Chapter 9 first pass: signs, correlation, manipulation, false positives (`Chapter9.md`). Chapter 13 first pass: value of a spy, 反間 (`Chapter13.md`); others not started. | `Chapter8.md`, `Chapter9.md`, `Chapter13.md` |
 
 ## 10.2 What building five chapters showed
 
@@ -983,6 +983,7 @@ flowchart TD
     C4["Ch4 Dispositions"]
     C6["Ch6 Weak and Strong"]
     C8["Ch8 Adaptation"]
+    C9["Ch9 March"]
     C13["Ch13 Spies"]
   end
   X["Layer 4: deception (Ch6, 9, 13), planned"]
@@ -1009,7 +1010,7 @@ flowchart TD
   classDef done fill:#d4edda,stroke:#2e7d32;
   classDef part fill:#fff3cd,stroke:#b8860b;
   classDef todo fill:#e9ecef,stroke:#6c757d;
-  class Dec,GTB,Know,Rob,Seq,Mix,Ext,C3G,C1,C2,C3,C3L,C4,C6,C8 done;
+  class Dec,GTB,Know,Rob,Seq,Mix,Ext,C3G,C1,C2,C3,C3L,C4,C6,C8,C9 done;
   class C13 part;
   class Inf,X todo;
 ```
@@ -1039,8 +1040,9 @@ flowchart TD
   classDef part fill:#fff3cd,stroke:#b8860b;
   classDef todo fill:#e9ecef,stroke:#6c757d;
   class S1,S2,S3,S4,S6,S8 done;
+  class S9 part;
   class S13 part;
-  class S5,S7,S9,S12 todo;
+  class S5,S7,S12 todo;
 ```
 
 | Step | Repo result |
@@ -1052,7 +1054,8 @@ flowchart TD
 | 4. Dispositions (4) | Proven: maximin, expected value and regret can disagree; defence alone never wins (勝可知而不可為). |
 | 6. Weak and strong (6) | Proven: the front game has no pure equilibrium, and its mixed equilibrium is unique. Refuted: "knowledge guarantees victory" (the text claims only 不殆). Open: mixed equilibria of the bait game. |
 | 8. Adaptation (8) | Proven: switching-cost thresholds (follow, partly switch, hold). Refuted: "always follow the signal". |
-| 5, 7, 9, 10, 11, 12 | Not started. |
+| 9. March (9) | Proven: independent signs accumulate; a sign is worth following iff `n·c·w < a·t·(L−w)`. Challenged: correlated signs counted as independent flip the decision; a manipulable sign is useless or reversed; false positives can make following worse than ignoring. |
+| 5, 7, 10, 11, 12 | Not started. |
 
 ### 11.3 Challenge map: verdicts on the book's claims
 
@@ -1063,7 +1066,9 @@ flowchart TD
 | Win without fighting | Conditional | The threat must be credible (r > 0) |
 | Peace is always stable | Refuted | Fails when the threat is empty |
 | Always adapt | Conditional | Depends on the switching cost |
-| Always follow the signal | Refuted | A noisy signal is not always worth following |
+| Always follow the signal | Refuted | A noisy signal is not always worth following; exact condition in Chapter 9 |
+| Several signs make it certain | Conditional | Only if they are independent; correlated signs overcount |
+| An observable sign reveals intent | Conditional | Not if the enemy can produce the sign at will (兵者，詭道也) |
 | More intelligence is always better | Conditional | Holds if the commander knows the spy's type |
 
 Tags: Proven, Conditional, Refuted, Undetermined, as in §9. Illustrative payoffs are not findings about warfare.
